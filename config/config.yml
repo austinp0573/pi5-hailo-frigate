@@ -1,0 +1,126 @@
+mqtt:
+  enabled: false
+
+detectors:
+  hailo:
+    type: hailo8l
+    device: PCIe
+
+go2rtc:
+  streams:
+    pi_cam_main:
+      - rtsp://mediamtx:8554/cam_main
+    pi_cam_sub:
+      - rtsp://mediamtx:8554/cam_sub
+    cam1:
+      - rtsp://<cam1_USERNAME>:<cam1_PASSWD>@<cam1_IP_ADDR>/ch0#timeout=30
+    cam1_sub:
+      - rtsp://<cam1_USERNAME>:<cam1_PASSWD>@<cam1_IP_ADDR>/ch1#timeout=30
+    cam2:
+      - rtsp://<cam2_USERNAME>:<cam2_PASSWD>@<cam2_IP_ADDR>/ch0#timeout=30
+    cam2_sub:
+      - rtsp://<cam2_USERNAME>:<cam2_PASSWD>@<cam2_IP_ADDR>/ch1#timeout=30
+    cam3:
+      - rtsp://<cam3_USERNAME>:<cam3_PASSWD>@<cam3_IP_ADDR>/ch0#timeout=30
+    cam3_sub:
+      - rtsp://<cam3_USERNAME>:<cam3_PASSWD>@<cam3_IP_ADDR>/ch1#timeout=30
+
+cameras:
+  pi_cam:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/pi_cam_main
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/pi_cam_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+    live:
+      streams:
+        Main Stream: pi_cam_main
+        Sub Stream: pi_cam_sub
+    detect:
+      width: 640
+      height: 360
+      fps: 5
+    record:
+      enabled: true
+
+  cam1:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam1
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/cam1_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+    onvif:
+      host: <cam1_IP_ADDR>
+      port: 80
+      user: <cam1_USERNAME>
+      password: <cam1_PASSWD>
+    live:
+      streams:
+        Main Stream: cam1
+        Sub Stream: cam1_sub
+    detect:
+      fps: 5
+    record:
+      enabled: true
+
+  cam2:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam2
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/cam2_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+    onvif:
+      host: <cam2_IP_ADDR>
+      port: 80
+      user: <cam2_USERNAME>
+      password: <cam2_PASSWD>
+    live:
+      streams:
+        Main Stream: cam2
+        Sub Stream: cam2_sub
+    detect:
+      fps: 5
+    record:
+      enabled: true
+
+  cam3:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam3
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/cam3_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+    onvif:
+      host: <cam3_IP_ADDR>
+      port: 80
+      user: <cam3_USERNAME>
+      password: <cam3_PASSWD>
+    live:
+      streams:
+        Main Stream: cam3
+        Sub Stream: cam3_sub
+    detect:
+      fps: 5
+    record:
+      enabled: true
+
+version: 0.18-0

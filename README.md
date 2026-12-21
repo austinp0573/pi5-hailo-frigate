@@ -1,15 +1,10 @@
-# raspberry pi 5 hailo ai hat system setup
+# raspberry pi 5 + hailo8 HAT + camera module 3 (wide) + 3 `thingino` cameras frigate setu
 
-from-scratch setup runbook for a raspberry pi 5 with the 26 TOPS hailo-8 AI HAT+ and camera module 3 wide, running frigate on containerd and nerdctl for the pi camera and 3 additional cameras.
+raspberry pi 5 with the 26 TOPS hailo-8 AI HAT+ and camera module 3 wide, running frigate on containerd and nerdctl for the pi camera and 3 additional cameras (Cinnado D1 - **`thingino` firmware**.
 
-high-level provisioning order:
-
-1. install raspberry pi OS and apply base host setup (packages, shell, wi-fi, htop, vim)
-2. configure debian backports, `/boot/firmware/config.txt`, cgroups in `/boot/firmware/cmdline.txt`, IPv4 forwarding, and bootloader firmware, then reboot
-3. install pinned hailo 4.23.0 packages, hold them, archive the `.deb` files, apply the DKMS `find_vma` patch, and reboot
-4. install containerd, CNI plugins, nerdctl, and buildkit
-5. build the custom frigate image with hailort 4.23.0 and start compose
-6. configure camera module 3 wide, mediamtx, and frigate cameras
+ <p align="center">
+  <img src="./pics/working_frigate.webp" width="500" alt="Project Header">
+</p>
 
 ```bash
 .

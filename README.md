@@ -1,4 +1,4 @@
-# raspberry pi 5 + hailo8 HAT + camera module 3 (wide) + 3 `thingino` cameras frigate setu
+# raspberry pi 5 + hailo8 HAT + camera module 3 (wide) + 3 `thingino` cameras frigate setup
 
 raspberry pi 5 with the 26 TOPS hailo-8 AI HAT+ and camera module 3 wide, running frigate on containerd and nerdctl for the pi camera and 3 additional cameras (Cinnado D1 - **`thingino` firmware**.
 
